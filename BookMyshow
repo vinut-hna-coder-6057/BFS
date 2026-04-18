@@ -1,0 +1,48 @@
+🟢 BookMyShow — Breadth-First Search (Seat Allocation)
+
+🧠 Idea
+
+Use BFS to find nearest available seats in a cluster for better user experience
+
+📍 Where
+Seat selection system
+Group booking
+🎯 Scenario
+
+👉 “Find nearby seats for a group booking”
+
+⚙️ How It Works
+Seats are treated as a grid (graph)
+Start from a preferred seat/location
+Explore nearby seats level by level
+Find closest available seats together
+
+👉 BFS ensures nearest seat cluster is found first
+
+💡 Example
+Seats:
+
+[X X O O O]
+[X O O X X]
+
+User needs 2 seats
+
+Result:
+O O (adjacent seats found)
+🧾 Pseudocode
+queue = [starting seat]
+visited = set()
+
+while queue not empty:
+    seat = queue.pop()
+
+    if required seats found:
+        return seats
+
+    for each adjacent seat:
+        if available and not visited:
+            queue.push(seat)
+            mark visited
+🎯 Key Insight
+
+👉 BFS helps find closest available seat groups quickly without checking all seats
