@@ -1,0 +1,42 @@
+🟢 Uber — Breadth-First Search (Ride Matching)
+🧠 Idea
+
+Use BFS to find the nearest available driver by exploring locations level by level
+
+📍 Where
+Ride matching system
+Nearby driver search
+🎯 Scenario
+
+👉 “Find nearest available driver for a user”
+
+⚙️ How It Works
+Start from user’s location
+Check nearby drivers (closest area)
+If not found → expand search to next areas
+Continue level by level until a driver is found
+
+👉 BFS ensures closest match first
+
+💡 Example
+User at location A
+
+Level 1 (nearest): B, C → no driver ❌  
+Level 2: D, E → driver found at D ✅
+🧾 Pseudocode
+queue = [user_location]
+visited = set()
+
+while queue not empty:
+    location = queue.pop()
+
+    if driver available:
+        return driver
+
+    for each nearby location:
+        if not visited:
+            queue.push(location)
+            mark visited
+🎯 Key Insight
+
+👉 BFS guarantees the nearest driver is found first, improving response time
