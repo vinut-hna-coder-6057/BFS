@@ -1,0 +1,43 @@
+🟢 Meta — Breadth-First Search (Social Graph)
+🧠 Idea
+
+Use BFS to explore user connections level by level
+
+📍 Where
+Friend suggestions
+Social network analysis
+🎯 Scenario
+
+👉 “Find friends within 2–3 connections”
+
+⚙️ How It Works
+Level 1 → direct friends
+Level 2 → friends of friends
+Level 3 → extended network
+
+👉 BFS traverses users level by level in the graph
+
+💡 Example
+User A connections:
+
+Level 1: B, C  
+Level 2: D, E  
+Level 3: F  
+
+BFS from A → A, B, C, D, E, F
+🧾 Pseudocode
+queue = []
+visited = set()
+
+add start user to queue
+
+while queue not empty:
+    user = queue.pop()
+
+    for each friend:
+        if not visited:
+            add to queue
+            mark visited
+🎯 Key Insight
+
+👉 BFS helps find nearest connections first, which is useful for recommendations
