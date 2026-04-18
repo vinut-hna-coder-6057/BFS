@@ -1,0 +1,50 @@
+🟢 RedBus — Breadth-First Search (Route Finding)
+
+🧠 Idea
+
+Use BFS to find routes with minimum number of stops between cities
+
+📍 Where
+Bus route search
+Multi-hop journey planning
+🎯 Scenario
+
+👉 “Find buses from City A to City B with minimum stops”
+
+⚙️ How It Works
+Cities = nodes
+Bus routes = edges
+Start from source city
+Explore connected cities level by level
+First time reaching destination → shortest path (in stops)
+
+👉 BFS ensures minimum-stop route is found first
+
+💡 Example
+Routes:
+
+A → B → D  
+A → C → D  
+
+BFS from A:
+A → B, C → D (found)
+
+Shortest path:
+A → B → D
+🧾 Pseudocode
+queue = [source]
+visited = set()
+
+while queue not empty:
+    city = queue.pop()
+
+    if city == destination:
+        return path
+
+    for each connected city:
+        if not visited:
+            queue.push(city)
+            mark visited
+🎯 Key Insight
+
+👉 BFS finds the shortest route in terms of number of stops, improving search efficiency
